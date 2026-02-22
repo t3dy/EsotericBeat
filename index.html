@@ -25,6 +25,8 @@
       --text-dim:   #8a809a;
       --border:     #2e2748;
       --accent:     #9f7de8;
+      --teal:       #4da89f;
+      --teal-dim:   #2a5e5a;
     }
 
     html { scroll-behavior: smooth; }
@@ -350,6 +352,7 @@
     .episode-card:hover { border-color: var(--gold-dim); }
     .episode-card[data-show="esoteric-beat"] { border-left: 3px solid #6b4fa0; }
     .episode-card[data-show="tarot"] { border-left: 3px solid var(--gold-dim); }
+    .episode-card[data-show="videos"] { border-left: 3px solid var(--teal-dim); }
 
     .episode-header {
       display: flex;
@@ -385,6 +388,11 @@
       background: rgba(107,79,160,0.18);
       color: var(--accent);
       border: 1px solid var(--purple-dim);
+    }
+    .ep-show-tag.videos {
+      background: rgba(77,168,159,0.12);
+      color: var(--teal);
+      border: 1px solid var(--teal-dim);
     }
     .ep-title {
       font-family: 'Cinzel', serif;
@@ -589,6 +597,7 @@
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
         <li><a href="#episodes">Episodes</a></li>
+        <li><a href="#videos">Videos</a></li>
         <li><a href="#guest">Guest Appearances</a></li>
       </ul>
     </div>
@@ -609,6 +618,8 @@
     </p>
     <div class="hero-ctas">
       <a href="#episodes" class="btn btn-primary">Browse Episodes</a>
+      <a href="#videos" class="btn btn-outline">Videos</a>
+      <a href="#guest" class="btn btn-outline">Guest Appearances</a>
       <a href="https://soundcloud.com/faderanger93" target="_blank" class="btn btn-outline">SoundCloud</a>
       <a href="https://www.youtube.com/channel/UCf99Ajbi-HwFCsomdgXAdhg" target="_blank" class="btn btn-outline">YouTube</a>
     </div>
@@ -872,6 +883,88 @@
     </div>
   </section>
 
+  <!-- Videos: McKenna & PKD -->
+  <section id="videos" style="background: var(--bg-deep); border-top: 1px solid var(--border);">
+    <div class="container">
+      <p class="section-eyebrow">YouTube Recordings</p>
+      <h2 class="section-title">Terence McKenna &amp; Philip K. Dick</h2>
+      <p class="section-desc">
+        Talks, lectures, and conversations on two of Ted's central obsessions — the visionary
+        cosmology of Terence McKenna and the gnostic science-fiction of Philip K. Dick.
+      </p>
+
+      <div class="episode-list">
+
+        <!-- ── PKD VIDEOS ─────────────────────────────────── -->
+
+        <div class="episode-card" data-show="videos">
+          <div class="episode-header">
+            <span class="ep-num" style="color:var(--teal);">PKD</span>
+            <div class="ep-info">
+              <span class="ep-show-tag videos">Philip K. Dick</span>
+              <div class="ep-title">[ Add your PKD video title here ]</div>
+              <div class="ep-date">[ Date ]</div>
+            </div>
+            <span class="ep-chevron">▾</span>
+          </div>
+          <div class="episode-body">
+            <p class="ep-desc">[ Add a description of this video. ]</p>
+            <div class="ep-actions">
+              <a href="#" class="ep-link-listen" style="background:var(--teal-dim); border-color:var(--teal-dim);">Watch on YouTube ↗</a>
+            </div>
+            <div class="ep-transcript-section">
+              <div class="ep-transcript-label">Transcript</div>
+              <div class="ep-transcript-content">[ Transcript pending. ]</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── McKENNA VIDEOS ─────────────────────────────── -->
+
+        <div class="episode-card" data-show="videos">
+          <div class="episode-header">
+            <span class="ep-num" style="color:var(--teal);">TMK</span>
+            <div class="ep-info">
+              <span class="ep-show-tag videos">Terence McKenna</span>
+              <div class="ep-title">[ Add your McKenna video title here ]</div>
+              <div class="ep-date">[ Date ]</div>
+            </div>
+            <span class="ep-chevron">▾</span>
+          </div>
+          <div class="episode-body">
+            <p class="ep-desc">[ Add a description of this video. ]</p>
+            <div class="ep-actions">
+              <a href="#" class="ep-link-listen" style="background:var(--teal-dim); border-color:var(--teal-dim);">Watch on YouTube ↗</a>
+            </div>
+            <div class="ep-transcript-section">
+              <div class="ep-transcript-label">Transcript</div>
+              <div class="ep-transcript-content">[ Transcript pending. ]</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Placeholder for more -->
+        <div class="episode-card" data-show="videos" style="border-style: dashed; opacity: 0.55;">
+          <div class="episode-header">
+            <span class="ep-num">+ More</span>
+            <div class="ep-info">
+              <span class="ep-show-tag videos">McKenna / PKD / Esoterica</span>
+              <div class="ep-title">Additional videos to be added</div>
+              <div class="ep-date">YouTube — full archive</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="ornament" style="margin-top:2.5rem;"><span>✦</span></div>
+      <p style="text-align:center; font-style:italic; color:var(--text-dim); font-size:0.92rem;">
+        Copy a video card block in <code>index.html</code> to add more entries.
+        Set <code>data-show="videos"</code> and update the title, date, description, and YouTube link.
+      </p>
+    </div>
+  </section>
+
   <!-- Guest Appearances -->
   <section id="guest">
     <div class="container">
@@ -959,6 +1052,7 @@
         <a href="https://soundcloud.com/faderanger93" target="_blank">SoundCloud</a>
         <a href="https://www.youtube.com/channel/UCf99Ajbi-HwFCsomdgXAdhg" target="_blank">YouTube</a>
         <a href="#episodes">Episodes</a>
+        <a href="#videos">Videos</a>
         <a href="#guest">Guest Appearances</a>
       </div>
       <p class="footer-copy">© Ted Hand. All rights reserved.</p>
