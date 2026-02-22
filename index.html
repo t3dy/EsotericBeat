@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ted Hand — Esoteric Beat & Tarot for the Soulless Materialist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset & Base ─────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-deep:    #0a0810;
+      --bg-mid:     #110e1c;
+      --bg-card:    #16122a;
+      --bg-panel:   #1c1733;
+      --gold:       #c9a84c;
+      --gold-light: #e8cA7e;
+      --gold-dim:   #7a6130;
+      --purple:     #6b4fa0;
+      --purple-dim: #3d2e5e;
+      --text:       #d8d0e8;
+      --text-dim:   #8a809a;
+      --border:     #2e2748;
+      --accent:     #9f7de8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'EB Garamond', Georgia, serif;
+      background-color: var(--bg-deep);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 18px;
+    }
+
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { color: var(--gold-light); text-decoration: underline; }
+
+    /* ─── Ornamental Divider ───────────────────────────────── */
+    .ornament {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 2rem 0;
+      color: var(--gold-dim);
+    }
+    .ornament::before, .ornament::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold-dim));
+    }
+    .ornament::after {
+      background: linear-gradient(to left, transparent, var(--gold-dim));
+    }
+    .ornament span { font-size: 1.4rem; white-space: nowrap; }
+
+    /* ─── Navigation ───────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 8, 16, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+    .nav-brand {
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); text-decoration: none; }
+
+    /* ─── Hero ─────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 60%, #1e0a3a 0%, transparent 70%),
+        radial-gradient(ellipse 40% 30% at 20% 80%, #0a1a3a 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 80% 20%, #1a0d2e 0%, transparent 60%),
+        var(--bg-deep);
+    }
+    .hero-stars {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 15% 20%, rgba(200,180,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 30% 45%, rgba(200,180,255,0.4) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 50% 15%, rgba(200,180,255,0.7) 0%, transparent 100%),
+        radial-gradient(1px 1px at 70% 55%, rgba(200,180,255,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 85% 30%, rgba(200,180,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 25% 70%, rgba(200,180,255,0.4) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 60% 75%, rgba(200,180,255,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 40% 85%, rgba(200,180,255,0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 90% 65%, rgba(200,180,255,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 10% 50%, rgba(200,180,255,0.4) 0%, transparent 100%),
+        radial-gradient(2px 2px at 55% 40%, rgba(255,220,150,0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 78% 10%, rgba(200,180,255,0.6) 0%, transparent 100%);
+    }
+    .hero-sigil {
+      position: relative;
+      font-size: 5rem;
+      margin-bottom: 1.5rem;
+      filter: drop-shadow(0 0 20px rgba(201,168,76,0.4));
+    }
+    .hero-eyetitle {
+      position: relative;
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      margin-bottom: 0.75rem;
+    }
+    .hero-title {
+      position: relative;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1.2;
+      text-shadow: 0 0 40px rgba(201,168,76,0.3);
+      margin-bottom: 0.5rem;
+    }
+    .hero-subtitle {
+      position: relative;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.9rem, 2vw, 1.2rem);
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      margin-bottom: 2rem;
+    }
+    .hero-desc {
+      position: relative;
+      max-width: 620px;
+      font-style: italic;
+      color: var(--text-dim);
+      font-size: 1.05rem;
+      margin-bottom: 2.5rem;
+    }
+    .hero-ctas {
+      position: relative;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1.8rem;
+      border-radius: 2px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: all 0.25s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: #0a0810;
+    }
+    .btn-primary:hover {
+      background: var(--gold-light);
+      text-decoration: none;
+      color: #0a0810;
+      box-shadow: 0 0 20px rgba(201,168,76,0.4);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold-dim);
+    }
+    .btn-outline:hover {
+      border-color: var(--gold);
+      text-decoration: none;
+      color: var(--gold-light);
+      background: rgba(201,168,76,0.07);
+    }
+
+    /* ─── Sections ─────────────────────────────────────────── */
+    section {
+      padding: 5rem 2rem;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      color: var(--gold-light);
+      margin-bottom: 0.8rem;
+      line-height: 1.3;
+    }
+    .section-desc {
+      font-style: italic;
+      color: var(--text-dim);
+      max-width: 700px;
+      font-size: 1.05rem;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ─── About Section ────────────────────────────────────── */
+    #about {
+      background: var(--bg-mid);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .about-text p { margin-bottom: 1rem; }
+    .about-shows {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .show-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold-dim);
+      padding: 1.4rem 1.6rem;
+      border-radius: 2px;
+    }
+    .show-card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+    .show-card p {
+      font-size: 0.95rem;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    .show-card .show-links {
+      margin-top: 0.8rem;
+      display: flex;
+      gap: 0.8rem;
+    }
+    .show-links a {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding: 0.25rem 0.7rem;
+      border: 1px solid var(--purple-dim);
+      border-radius: 2px;
+      transition: all 0.2s;
+    }
+    .show-links a:hover {
+      border-color: var(--accent);
+      text-decoration: none;
+      background: rgba(159,125,232,0.1);
+    }
+
+    /* ─── Episodes Section ─────────────────────────────────── */
+    #episodes { background: var(--bg-deep); }
+
+    .filter-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .filter-btn {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      background: transparent;
+      color: var(--text-dim);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      border-color: var(--gold-dim);
+      color: var(--gold);
+      background: rgba(201,168,76,0.06);
+    }
+
+    .episode-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .episode-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .episode-card:hover { border-color: var(--gold-dim); }
+    .episode-card[data-show="esoteric-beat"] { border-left: 3px solid #6b4fa0; }
+    .episode-card[data-show="tarot"] { border-left: 3px solid var(--gold-dim); }
+
+    .episode-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.2rem 1.5rem;
+      cursor: pointer;
+    }
+    .ep-num {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      min-width: 3rem;
+      letter-spacing: 0.05em;
+    }
+    .ep-info { flex: 1; }
+    .ep-show-tag {
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.5rem;
+      border-radius: 2px;
+      margin-bottom: 0.35rem;
+      display: inline-block;
+    }
+    .ep-show-tag.tarot {
+      background: rgba(201,168,76,0.12);
+      color: var(--gold);
+      border: 1px solid var(--gold-dim);
+    }
+    .ep-show-tag.esoteric-beat {
+      background: rgba(107,79,160,0.18);
+      color: var(--accent);
+      border: 1px solid var(--purple-dim);
+    }
+    .ep-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .ep-date {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      font-style: italic;
+      margin-top: 0.15rem;
+    }
+    .ep-chevron {
+      color: var(--text-dim);
+      font-size: 1rem;
+      transition: transform 0.25s;
+      flex-shrink: 0;
+    }
+    .episode-card.open .ep-chevron { transform: rotate(180deg); }
+    .episode-body {
+      display: none;
+      padding: 0 1.5rem 1.4rem 1.5rem;
+      padding-left: calc(1.5rem + 3rem + 1rem);
+      border-top: 1px solid var(--border);
+    }
+    .episode-card.open .episode-body { display: block; }
+    .ep-desc {
+      font-style: italic;
+      color: var(--text-dim);
+      margin: 1rem 0;
+      font-size: 0.97rem;
+    }
+    .ep-transcript-section {
+      background: var(--bg-panel);
+      border: 1px dashed var(--border);
+      border-radius: 2px;
+      padding: 1rem 1.2rem;
+      margin-top: 1rem;
+    }
+    .ep-transcript-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 0.5rem;
+    }
+    .ep-transcript-content {
+      font-size: 0.92rem;
+      color: var(--text-dim);
+      font-style: italic;
+      white-space: pre-wrap;
+    }
+    .ep-actions {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .ep-actions a {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.9rem;
+      border-radius: 2px;
+      transition: all 0.2s;
+    }
+    .ep-link-listen {
+      background: var(--gold-dim);
+      color: #0a0810;
+      border: 1px solid var(--gold-dim);
+    }
+    .ep-link-listen:hover {
+      background: var(--gold);
+      text-decoration: none;
+      color: #0a0810;
+    }
+
+    /* ─── Guest Appearances ────────────────────────────────── */
+    #guest {
+      background: var(--bg-mid);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .guest-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.2rem;
+    }
+    .guest-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 1.4rem 1.6rem;
+      transition: border-color 0.2s;
+    }
+    .guest-card:hover { border-color: var(--purple-dim); }
+    .guest-show {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .guest-ep-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+      line-height: 1.35;
+    }
+    .guest-date {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      font-style: italic;
+      margin-bottom: 0.8rem;
+    }
+    .guest-desc {
+      font-size: 0.92rem;
+      color: var(--text-dim);
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+    .guest-link {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding: 0.25rem 0.7rem;
+      border: 1px solid var(--purple-dim);
+      border-radius: 2px;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+    .guest-link:hover {
+      border-color: var(--accent);
+      text-decoration: none;
+      background: rgba(159,125,232,0.1);
+    }
+
+    /* ─── Contact / Footer ─────────────────────────────────── */
+    footer {
+      background: var(--bg-deep);
+      border-top: 1px solid var(--border);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+    .footer-inner { max-width: 700px; margin: 0 auto; }
+    .footer-sigil { font-size: 2.5rem; margin-bottom: 1rem; opacity: 0.6; }
+    .footer-name {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.2rem;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+    .footer-tagline {
+      font-style: italic;
+      color: var(--text-dim);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    .footer-links a {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold); text-decoration: none; }
+    .footer-copy {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      opacity: 0.5;
+    }
+
+    /* ─── Responsive ───────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .episode-body { padding-left: 1.5rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-inner">
+      <span class="nav-brand">☽ Ted Hand ☾</span>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#episodes">Episodes</a></li>
+        <li><a href="#guest">Guest Appearances</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-stars"></div>
+    <div class="hero-sigil">✦</div>
+    <p class="hero-eyetitle">Ted Hand presents</p>
+    <h1 class="hero-title">Esoteric Beat</h1>
+    <p class="hero-subtitle">& Tarot for the Soulless Materialist</p>
+    <p class="hero-desc">
+      Conversations at the intersection of Western esotericism, Renaissance magic,
+      Tarot, and the philosophy of the weird. Hosted by independent scholar and
+      teacher Ted Hand.
+    </p>
+    <div class="hero-ctas">
+      <a href="#episodes" class="btn btn-primary">Browse Episodes</a>
+      <a href="https://soundcloud.com/faderanger93" target="_blank" class="btn btn-outline">SoundCloud</a>
+      <a href="https://www.youtube.com/channel/UCf99Ajbi-HwFCsomdgXAdhg" target="_blank" class="btn btn-outline">YouTube</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <p class="section-eyebrow">The Host</p>
+          <h2 class="section-title">Ted Hand</h2>
+          <p>
+            Ted Hand is a public school teacher and independent scholar of Western esotericism,
+            Renaissance magic, and the Tarot. His research spans the Christian Cabala of Pico
+            della Mirandola and Giordano Bruno, the image-magic of Giulio Camillo, the
+            alchemical emblems of the <em>Atalanta Fugiens</em>, and the esoteric fiction
+            of Philip K. Dick.
+          </p>
+          <p>
+            His work asks how pre-modern systems of symbolic knowledge — tarot, alchemy,
+            angelology, memory theaters — survive and transform in modernity, and what
+            they might still offer the "soulless materialist" who nonetheless feels their pull.
+          </p>
+          <p>
+            Ted's podcasts are available on SoundCloud and YouTube. He has also spoken
+            at the Association for the Study of Esotericism and appeared as a guest on
+            several esoteric podcasts.
+          </p>
+        </div>
+        <div class="about-shows">
+          <div class="show-card">
+            <h3>Esoteric Beat</h3>
+            <p>A YouTube show exploring the history and practice of Western esotericism — tarot, alchemy, Renaissance magic, and the figures who shaped the hidden tradition.</p>
+            <div class="show-links">
+              <a href="https://www.youtube.com/channel/UCf99Ajbi-HwFCsomdgXAdhg" target="_blank">YouTube ↗</a>
+            </div>
+          </div>
+          <div class="show-card">
+            <h3>Tarot for the Soulless Materialist</h3>
+            <p>A podcast series that maps the 78 cards of the tarot through conversations with scholars, artists, and practitioners — asking what tarot can mean without metaphysics.</p>
+            <div class="show-links">
+              <a href="https://soundcloud.com/faderanger93" target="_blank">SoundCloud ↗</a>
+              <a href="https://www.youtube.com/channel/UCf99Ajbi-HwFCsomdgXAdhg" target="_blank">YouTube ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Episodes -->
+  <section id="episodes">
+    <div class="container">
+      <p class="section-eyebrow">Chronological Archive</p>
+      <h2 class="section-title">All Episodes</h2>
+      <p class="section-desc">
+        Expand any episode to read its description and transcript. Transcripts are
+        edited for accuracy — check back as new ones are added.
+      </p>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All Shows</button>
+        <button class="filter-btn" data-filter="tarot">Tarot for the Soulless Materialist</button>
+        <button class="filter-btn" data-filter="esoteric-beat">Esoteric Beat</button>
+      </div>
+
+      <div class="episode-list" id="episode-list">
+
+        <!-- EARLY LECTURES (Podomatic, 2012–2013) -->
+
+        <div class="episode-card" data-show="tarot">
+          <div class="episode-header">
+            <span class="ep-num">#01</span>
+            <div class="ep-info">
+              <span class="ep-show-tag tarot">Early Lecture</span>
+              <div class="ep-title">Philip K. Dick and Alchemy</div>
+              <div class="ep-date">July 31, 2012</div>
+            </div>
+            <span class="ep-chevron">▾</span>
+          </div>
+          <div class="episode-body">
+            <p class="ep-desc">
+              A conference paper delivered at the Association for the Study of Esotericism in
+              July 2012. Ted traces the alchemical underpinnings of Philip K. Dick's visionary
+              writing, drawing on Giordano Bruno, Paracelsus, and Jakob Boehme.
+            </p>
+            <div class="ep-actions">
+              <a href="https://www.podomatic.com/podcasts/podcast7364349260" target="_blank" class="ep-link-listen">Listen ↗</a>
+            </div>
+            <div class="ep-transcript-section">
+              <div class="ep-transcript-label">Transcript</div>
+              <div class="ep-transcript-content">[ Transcript pending — to be added after editing. ]</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="episode-card" data-show="tarot">
+          <div class="episode-header">
+            <span class="ep-num">#02</span>
+            <div class="ep-info">
+              <span class="ep-show-tag tarot">Early Lecture</span>
+              <div class="ep-title">History of Magic #1 — What is Magic? Is it Real? Who believes in it?</div>
+              <div class="ep-date">July 26, 2013</div>
+            </div>
+            <span class="ep-chevron">▾</span>
+          </div>
+          <div class="episode-body">
+            <p class="ep-desc">
+              The first in a series of lectures on the History of Magic designed for English Learners,
+              introducing the subject at an undergraduate survey level. What counts as magic?
+              How do anthropologists and historians approach it?
+            </p>
+            <div class="ep-actions">
+              <a href="https://www.podomatic.com/podcasts/podcast7364349260" target="_blank" class="ep-link-listen">Listen ↗</a>
+            </div>
+            <div class="ep-transcript-section">
+              <div class="ep-transcript-label">Transcript</div>
+              <div class="ep-transcript-content">[ Transcript pending — to be added after editing. ]</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="episode-card" data-show="tarot">
+          <div class="episode-header">
+            <span class="ep-num">#03</span>
+            <div class="ep-info">
+              <span class="ep-show-tag tarot">Early Lecture</span>
+              <div class="ep-title">Magic in the Renaissance</div>
+              <div class="ep-date">August 5, 2013</div>
+            </div>
+            <span class="ep-chevron">▾</span>
+          </div>
+          <div class="episode-body">
+            <p class="ep-desc">
+              Lecture #2 in the History of Magic series. The intent is to give a taste of an
+              undergraduate survey course, covering Ficino, Pico della Mirandola, Agrippa,
+              Christian Cabala, angels, Saturn, and the Tree of Life.
+            </p>
+            <div class="ep-actions">
+              <a href="https://www.podomatic.com/podcasts/podcast7364349260" target="_blank" class="ep-link-listen">Listen ↗</a>
+            </div>
+            <div class="ep-transcript-section">
+              <div class="ep-transcript-label">Transcript</div>
+              <div class="ep-transcript-content">[ Transcript pending — to be added after editing. ]</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="episode-card" data-show="tarot">
+          <div class="episode-header">
+            <span class="ep-num">#04</span>
+            <div class="ep-info">
+              <span class="ep-show-tag tarot">Early Lecture</span>
+              <div class="ep-title">The Decline of Magic</div>
+              <div class="ep-date">August 11, 2013</div>
+            </div>
+            <span class="ep-chevron">▾</span>
+          </div>
+          <div class="episode-body">
+            <p class="ep-desc">
+              Lecture #3 in the History of Magic series, focusing on the context and argument of
+              <em>Religion and the Decline of Magic</em> by historian Keith Thomas — an important study
+              integrating anthropological and historical approaches to magic in early modern England.
+            </p>
+            <div class="ep-actions">
+              <a href="https://www.podomatic.com/podcasts/podcast7364349260" target="_blank" class="ep-link-listen">Listen ↗</a>
+            </div>
+            <div class="ep-transcript-section">
+              <div class="ep-transcript-label">Transcript</div>
+              <div class="ep-transcript-content">[ Transcript pending — to be added after editing. ]</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAROT FOR THE SOULLESS MATERIALIST — main run (SoundCloud) -->
+
+        <div class="episode-card" data-show="tarot">
+          <div class="episode-header">
+            <span class="ep-num">Ep 6</span>
+            <div class="ep-info">
+              <span class="ep-show-tag tarot">Tarot for the Soulless Materialist</span>
+              <div class="ep-title">The Lovers: Dr. Amy Hale</div>
+              <div class="ep-date">May 20, 2021</div>
+            </div>
+            <span class="ep-chevron">▾</span>
+          </div>
+          <div class="episode-body">
+            <p class="ep-desc">
+              Part one of Ted's conversation with Dr. Amy Hale about <em>Taro As Color</em>
+              and other works of Ithell Colquhoun — asking: how can we make our tarot
+              readings more dialectical?
+            </p>
+            <div class="ep-actions">
+              <a href="https://soundcloud.com/faderanger93/tarot-for-the-soulless-materialist-episode-6-the-lovers-dr-amy-hale" target="_blank" class="ep-link-listen">Listen on SoundCloud ↗</a>
+            </div>
+            <div class="ep-transcript-section">
+              <div class="ep-transcript-label">Transcript</div>
+              <div class="ep-transcript-content">[ Transcript pending — to be added after editing. ]</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="episode-card" data-show="tarot">
+          <div class="episode-header">
+            <span class="ep-num">Ep 23</span>
+            <div class="ep-info">
+              <span class="ep-show-tag tarot">Tarot for the Soulless Materialist</span>
+              <div class="ep-title">Ace of Disks: Richard Kaczynski Returns</div>
+              <div class="ep-date">May 18, 2021</div>
+            </div>
+            <span class="ep-chevron">▾</span>
+          </div>
+          <div class="episode-body">
+            <p class="ep-desc">
+              Richard Kaczynski returns to the show for a deep dive into Aleister Crowley's
+              tarot practice — covering the history of the Thoth Tarot, Crowley's use of the
+              cards in magical workings, and the Ace of Disks as a symbol of material manifestation.
+            </p>
+            <div class="ep-actions">
+              <a href="https://soundcloud.com/faderanger93/tarot-for-the-soulless-materialist-episode-23-ace-of-disks-richard-kaczynski-on-aleister-crowleys-tarot-practice" target="_blank" class="ep-link-listen">Listen on SoundCloud ↗</a>
+            </div>
+            <div class="ep-transcript-section">
+              <div class="ep-transcript-label">Transcript</div>
+              <div class="ep-transcript-content">[ Transcript pending — to be added after editing. ]</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PLACEHOLDER for additional episodes -->
+        <div class="episode-card" data-show="tarot" style="border-style: dashed; opacity: 0.55;">
+          <div class="episode-header">
+            <span class="ep-num">+ More</span>
+            <div class="ep-info">
+              <span class="ep-show-tag tarot">Tarot for the Soulless Materialist</span>
+              <div class="ep-title">Additional episodes to be added</div>
+              <div class="ep-date">SoundCloud & YouTube — all episodes</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="episode-card" data-show="esoteric-beat" style="border-style: dashed; opacity: 0.55;">
+          <div class="episode-header">
+            <span class="ep-num">+ More</span>
+            <div class="ep-info">
+              <span class="ep-show-tag esoteric-beat">Esoteric Beat</span>
+              <div class="ep-title">Esoteric Beat episodes to be added</div>
+              <div class="ep-date">YouTube — full archive</div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /episode-list -->
+
+      <div class="ornament" style="margin-top:2.5rem;"><span>✦</span></div>
+      <p style="font-style:italic; color:var(--text-dim); font-size:0.92rem; text-align:center;">
+        Only publicly indexed episodes are shown above. To add more episodes or transcripts,
+        edit <code>index.html</code> and copy the episode card template.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- Guest Appearances -->
+  <section id="guest">
+    <div class="container">
+      <p class="section-eyebrow">Beyond the Studio</p>
+      <h2 class="section-title">Guest Appearances</h2>
+      <p class="section-desc">
+        Ted has appeared as a guest across the esoteric podcast landscape, discussing
+        Philip K. Dick, Renaissance magic, tarot history, and more.
+      </p>
+
+      <div class="guest-grid">
+
+        <div class="guest-card">
+          <div class="guest-show">Occult Sentinel</div>
+          <div class="guest-ep-title">OS Ep 38 — Entering the World of Philip K. Dick</div>
+          <div class="guest-date">October 17, 2012</div>
+          <p class="guest-desc">
+            Ted's first appearance on the Occult Sentinel — an exploration of Philip K. Dick
+            as an esoteric system builder drawing on Giordano Bruno, the Dead Sea Scrolls,
+            Robert Anton Wilson, and the McKenna brothers.
+          </p>
+          <a href="http://occultsentinel.com/2012/10/17/os-ep-38-ted-hand-entering-the-world-of-philip-k-dick/" target="_blank" class="guest-link">Listen ↗</a>
+        </div>
+
+        <div class="guest-card">
+          <div class="guest-show">Occult Sentinel</div>
+          <div class="guest-ep-title">OS Ep 44 — Philip K. Dick and the Western Esoteric Tradition</div>
+          <div class="guest-date">September 11, 2013</div>
+          <p class="guest-desc">
+            Ted returns to discuss the Western Esoteric Tradition's impact on Philip K. Dick —
+            covering Umberto Eco, Renaissance alchemies, Neo-Platonism, Christian Cabala,
+            and initiation.
+          </p>
+          <a href="http://occultsentinel.com/2013/09/11/ted-hand-2/" target="_blank" class="guest-link">Listen ↗</a>
+        </div>
+
+        <div class="guest-card">
+          <div class="guest-show">Arnemancy</div>
+          <div class="guest-ep-title">Hypnerotomachia and Play with Ted Hand</div>
+          <div class="guest-date">May 13, 2020</div>
+          <p class="guest-desc">
+            A deep exploration of the <em>Hypnerotomachia Poliphili</em> and <em>Atalanta Fugiens</em>
+            as vehicles for esoteric play, image-magic, the Art of Memory, alchemy, the Rosicrucians,
+            and early Freemasonry.
+          </p>
+          <a href="https://arnemancy.com/episodes/hypnerotomachia-and-play-with-ted-hand/" target="_blank" class="guest-link">Listen ↗</a>
+        </div>
+
+        <div class="guest-card">
+          <div class="guest-show">Arnemancy</div>
+          <div class="guest-ep-title">Giovanni Pico della Mirandola with Ted Hand</div>
+          <div class="guest-date">circa 2020–2021</div>
+          <p class="guest-desc">
+            Ted and host Erik Arneson dive into the angelology of Pico della Mirandola,
+            tracing his synthesis of Neoplatonism, Christian Cabala, and the ambition of the
+            <em>Oration on the Dignity of Man</em>.
+          </p>
+          <a href="https://arnemancy.com/episodes/" target="_blank" class="guest-link">Listen ↗</a>
+        </div>
+
+        <div class="guest-card">
+          <div class="guest-show">Acid Horizon</div>
+          <div class="guest-ep-title">Tarot with Ted: The History and Hermeneutics of the Deck</div>
+          <div class="guest-date">November 5, 2021</div>
+          <p class="guest-desc">
+            Ted joins Craig, Will, and Adam of the <em>Inner Experience</em> series for a Halloween
+            special — covering the history of tarot, its philosophical implications, and giving the
+            crew their own 3-card readings. Figures discussed include Pamela Colman Smith, Eliphas
+            Levi, A.E. Waite, Aleister Crowley, and Robert Anton Wilson.
+          </p>
+          <a href="https://podcasts.apple.com/us/podcast/tarot-with-ted-the-history-and-hermeneutics-of-the-deck/id1512615438?i=1000540943166" target="_blank" class="guest-link">Listen ↗</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-sigil">✦</div>
+      <div class="footer-name">Ted Hand</div>
+      <p class="footer-tagline">Scholar · Teacher · Podcaster · Tarot Practitioner</p>
+      <div class="footer-links">
+        <a href="https://soundcloud.com/faderanger93" target="_blank">SoundCloud</a>
+        <a href="https://www.youtube.com/channel/UCf99Ajbi-HwFCsomdgXAdhg" target="_blank">YouTube</a>
+        <a href="#episodes">Episodes</a>
+        <a href="#guest">Guest Appearances</a>
+      </div>
+      <p class="footer-copy">© Ted Hand. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // ── Episode accordion ──────────────────────────────────────
+    document.querySelectorAll('.episode-header').forEach(header => {
+      header.addEventListener('click', () => {
+        const card = header.closest('.episode-card');
+        if (!card.querySelector('.episode-body')) return; // placeholder cards
+        card.classList.toggle('open');
+      });
+    });
+
+    // ── Episode filter ─────────────────────────────────────────
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.episode-card').forEach(card => {
+          if (filter === 'all' || card.dataset.show === filter) {
+            card.style.display = '';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // ── Smooth scroll for nav ──────────────────────────────────
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', e => {
+        const target = document.querySelector(anchor.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
